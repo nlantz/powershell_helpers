@@ -10,21 +10,13 @@ Requires Git and PowerShell. Run these commands in PowerShell as your normal use
 git clone https://github.com/nlantz/powershell_helpers.git (Join-Path $HOME 'powershell_helpers')
 ```
 
-Register the module in your current user's all-hosts PowerShell profile. This preserves existing profile content and does not duplicate the import if rerun.
+Run the installer:
 
 ```powershell
-$profilePath = $PROFILE.CurrentUserAllHosts
-if (-not (Test-Path -LiteralPath $profilePath)) {
-    New-Item -ItemType File -Path $profilePath -Force | Out-Null
-}
-
-$importLine = "Import-Module (Join-Path `$HOME 'powershell_helpers/NHelpers.psm1') -DisableNameChecking"
-if ((Get-Content -LiteralPath $profilePath) -notcontains $importLine) {
-    Add-Content -LiteralPath $profilePath -Value ("`r`n" + $importLine)
-}
-
-Import-Module (Join-Path $HOME 'powershell_helpers/NHelpers.psm1') -DisableNameChecking
+& (Join-Path $HOME 'powershell_helpers/install.ps1')
 ```
+
+The installer registers the module in your current user's all-hosts PowerShell profile and loads the helpers into your current session. It preserves existing profile content and does not duplicate the import if rerun. If you cloned to a different location, run that clone's `install.ps1` instead.
 
 The commands are now available from any working directory. Future sessions automatically import the module. If you use both Windows PowerShell 5.1 and PowerShell 7, run the profile registration once in each edition; they use separate profiles but can share the same clone.
 
