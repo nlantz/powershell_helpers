@@ -22,6 +22,12 @@ function nfind {
         [switch]$CaseSensitive
     )
 
-    Get-ChildItem -LiteralPath $Path -Recurse -File -Include $Include |
+    Get-ChildItem -LiteralPath $Path -Recurse -File |
+        Where-Object {
+            foreach ($glob in $Include) {
+                if ($_.Name -like $glob) { return $true }
+            }
+            return $false
+        } |
         Select-String -Pattern $Pattern -SimpleMatch -CaseSensitive:$CaseSensitive
 }
